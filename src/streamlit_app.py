@@ -213,10 +213,15 @@ def initialize_pipeline(model_name, retrieval_mode):
         else:
             embedding_model = 'all-mpnet-base-v2'
         
-        # Initialize retriever
-        if st.session_state.retriever is None:
-            retriever = HybridRetriever(st.session_state.kg, model_name=embedding_model)
-            st.session_state.retriever = retriever
+        # Always reinitialize retriever to ensure semantic_search is available
+        retriever = HybridRetriever(st.session_state.kg, model_name=embedding_model)
+        
+        # Ensure semantic_search is initialized
+        if not hasattr(retriever, 'semantic_search') or retriever.semantic_search is None:
+            from src.semantic_search import SemanticSearch
+            retriever.semantic_search = SemanticSearch(st.session_state.kg, model_name=embedding_model)
+        
+        st.session_state.retriever = retriever
         
         # Initialize LLM
         llm = OpenRouterLLM(model_name=model_name)
@@ -240,7 +245,16 @@ def process_query_with_mode(query, retriever, llm, mode):
         
         elif mode in ["MiniLM Only", "MPNet Only"]:
             # Only use semantic search
-            semantic_only = retriever.semantic_search.search_all(query, top_k=5)
+            # Access semantic_search from retriever properly
+            if hasattr(retriever, 'semantic_search') and retriever.semantic_search:
+                semantic_only = retriever.semantic_search.search_all(query, top_k=5)
+            else:
+                # Initialize semantic search if not available
+                from src.semantic_search import SemanticSearch
+                embedding_model = 'all-MiniLM-L6-v2' if 'MiniLM' in mode else 'all-mpnet-base-v2'
+                semantic_search = SemanticSearch(retriever.kg, model_name=embedding_model)
+                semantic_only = semantic_search.search_all(query, top_k=5)
+            
             retrieval_results = {
                 'intent': 'semantic_only',
                 'cypher_results': [],
@@ -261,7 +275,7 @@ def process_query_with_mode(query, retriever, llm, mode):
         system_message = llm.build_system_message()
         response = llm.generate_response(
             prompt,
-            max_tokens=500,  # Shorter for concise answers
+            max_tokens=600,  # Increased for organized lists
             temperature=0.7,
             system_message=system_message
         )

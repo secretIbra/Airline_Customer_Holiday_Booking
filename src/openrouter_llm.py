@@ -120,21 +120,21 @@ class OpenRouterLLM:
     def format_context(self, retrieval_results: Dict) -> str:
         """
         Format retrieval results into context string
-        ONLY includes database results for LLM - semantic results excluded
+        In hybrid mode: includes BOTH database and semantic for LLM to choose best
+        In single mode: includes only that mode's results
         
         Args:
             retrieval_results: Dict from hybrid retriever
             
         Returns:
-            Formatted context string (database results only)
+            Formatted context string
         """
         context_parts = []
         
-        # Add Cypher results ONLY
-        if retrieval_results.get('cypher_results'):
-            context_parts.append("Database Results:")
+        # Add database results if available
+        if retrieval_results.get('cypher_results') and len(retrieval_results['cypher_results']) > 0:
+            context_parts.append("Database Query Results:")
             for i, result in enumerate(retrieval_results['cypher_results'][:10], 1):
-                # Format each result
                 items = []
                 for k, v in result.items():
                     if isinstance(v, float):
@@ -144,11 +144,37 @@ class OpenRouterLLM:
                 formatted = ", ".join(items)
                 context_parts.append(f"  {i}. {formatted}")
         
-        # DO NOT include semantic results in LLM context
-        # (They will still be shown in UI details section)
+        # Add semantic results if available
+        if retrieval_results.get('used_semantic') and retrieval_results.get('semantic_results'):
+            sem_results = retrieval_results['semantic_results']
+            
+            if isinstance(sem_results, dict):
+                # Flights
+                if 'flights' in sem_results and sem_results['flights']:
+                    context_parts.append("\nSemantic Search Results (Flights):")
+                    for i, item in enumerate(sem_results['flights'][:5], 1):
+                        desc = item.get('description', 'N/A')
+                        sim = item.get('similarity', 0)
+                        context_parts.append(f"  {i}. {desc} (similarity: {sim:.3f})")
+                
+                # Routes
+                if 'routes' in sem_results and sem_results['routes']:
+                    context_parts.append("\nSemantic Search Results (Routes):")
+                    for i, item in enumerate(sem_results['routes'][:5], 1):
+                        desc = item.get('description', 'N/A')
+                        sim = item.get('similarity', 0)
+                        context_parts.append(f"  {i}. {desc} (similarity: {sim:.3f})")
+                
+                # Generic results
+                if 'results' in sem_results and isinstance(sem_results['results'], list) and sem_results['results']:
+                    context_parts.append("\nSemantic Search Results:")
+                    for i, item in enumerate(sem_results['results'][:5], 1):
+                        desc = item.get('description', 'N/A')
+                        sim = item.get('similarity', 0)
+                        context_parts.append(f"  {i}. {desc} (similarity: {sim:.3f})")
         
         if not context_parts:
-            return "No relevant information found in the database."
+            return "No relevant information found."
         
         return "\n".join(context_parts)
     
@@ -163,18 +189,23 @@ class OpenRouterLLM:
         Returns:
             Formatted prompt
         """
-        prompt = f"""You are an airline data analyst. Answer concisely based on the data provided.
+        prompt = f"""You are an airline data analyst. Answer based on the information provided.
 
-Data:
+Available Information:
 {context}
 
 Question: {query}
 
 Instructions:
-1. Keep answer short (2-3 sentences)
-2. Use specific numbers and flight details
-3. Convert delays over 60 min to hours (e.g., "880 minutes (14 hours 40 minutes)")
-4. Be direct and factual
+1. Use BOTH database results AND semantic search results (if both provided)
+2. Choose the most relevant information from either source
+3. Format your answer clearly:
+   - Start with a brief summary sentence
+   - Then list key findings using bullet points or numbered lists
+   - Add brief explanations for each item
+4. For flight lists: Format as "Flight X from [origin] to [destination]: [key details]"
+5. Convert delays over 60 min to hours (e.g., "880 minutes (14 hours 40 minutes)")
+6. Keep answer concise but informative (3-5 sentences total, including list items)
 
 Answer:"""
         
