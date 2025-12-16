@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(python compare_llm_models.py:*)",
-      "Bash(python csv_to_pdf.py:*)"
+      "Bash(python csv_to_pdf.py:*)",
+      "Bash(python:*)",
+      "Bash(pip install:*)"
     ]
   }
 }

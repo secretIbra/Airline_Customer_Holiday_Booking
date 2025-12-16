@@ -1,0 +1,115 @@
+question_number,question,model_name,model_id,response,intent,cypher_results_count,used_semantic,response_time_seconds,error
+1,Which flights have the most delays?,Gemini 2.0 Flash Lite,google/gemini-2.0-flash-lite-001,"The flights with the most delays are identified from both the database and semantic search results. Here's a summary of the most delayed flights:
+
+*   **Flight 757 from DEX to JAX:** 880 minutes (14 hours 40 minutes) average delay. (Database result)
+*   **Flight 74 from TLX to IAX:** 463 minutes (7 hours 43 minutes) average delay. (Database result)
+*   **Flight 2 from SFX to SIX:** 341.50 minutes (5 hours 41.5 minutes) average delay. (Database result)
+*   **Flight 5883 from SBX to SFX:** 125 minutes (2 hours 5 minutes) average delay. (Semantic search result)",delay_analysis,10,True,2.19,None
+1,Which flights have the most delays?,GPT-4.1 Nano,openai/gpt-4.1-nano,"The flights with the most significant delays are primarily identified by the database, with the highest being Flight 757 from DEX to JAX. 
+
+Key findings:
+- Flight 757 from DEX to JAX has an average delay of 880 minutes (14 hours 40 minutes), indicating a substantial delay.
+- Flight 74 from TLX to IAX has an average delay of 463 minutes (7 hours 43 minutes), also notably delayed.
+- Flight 2 from SFX to SIX experienced an average delay of 341.5 minutes (5 hours 41 minutes) over two journeys.
+- The semantic search results highlight flights with similar delay patterns, such as Flight 1545 from DEX to MSX and Flight 933 from IAX to FRX, with delays of 18 and 28 minutes, respectively, which are comparatively smaller.",delay_analysis,10,True,2.63,None
+1,Which flights have the most delays?,Llama 3.1 8B,meta-llama/llama-3.1-8b-instruct,"Based on the available information, flights with the most delays are primarily found in the database query results, as they provide more detailed delay data.
+
+Key findings:
+
+• **Flight 757 from DEX to JAX:** 880 minutes (14 hours 40 minutes) delayed, with 1 journey.
+• **Flight 74 from TLX to IAX:** 463 minutes (7 hours 43 minutes) delayed, with 1 journey.
+• **Flight 170 from VCX to EWX:** 327 minutes (5 hours 27 minutes) delayed, with 1 journey.
+• **Flight 504 from IAX to ORX:** 245 minutes (4 hours 5 minutes) delayed, with 1 journey.
+• **Flight 1428 from MIX to IAX:** 234 minutes (3 hours 54 minutes) delayed, with 1 journey.
+
+These flights have the highest average delay times according to the database query results.",delay_analysis,10,True,3.54,None
+2,Show me comfortable long-haul options,Gemini 2.0 Flash Lite,google/gemini-2.0-flash-lite-001,"Here's a summary of comfortable long-haul flight options based on the available data. Long-haul flights have an average food score of 2.72 and an average delay of -2.36 minutes, indicating slightly delayed flights.
+
+Here are some key findings:
+
+*   **Long-Haul Flight Characteristics:** The database shows long-haul flights (>1500 miles) have an average food score of 2.72 and an average delay of -2.36 minutes.",distance_analysis,3,True,1.78,None
+2,Show me comfortable long-haul options,GPT-4.1 Nano,openai/gpt-4.1-nano,"For comfortable long-haul options, the focus should be on routes with good customer satisfaction and punctuality. Based on available data, routes from SFX to BOX and from EWX to LHX are highlighted as popular, punctual, and well-rated.
+
+Key findings:
+- The route from SFX to BOX is highly rated for customer satisfaction, with 8 flights, and flights are typically punctual.
+- The route from EWX to LHX also has good ratings and punctual arrivals, with 8 flights available.
+- Long-haul journeys tend to have slight delays on average, but these specific routes are known for comfort and on-time performance.",distance_analysis,3,True,2.09,None
+2,Show me comfortable long-haul options,Llama 3.1 8B,meta-llama/llama-3.1-8b-instruct,"**Summary:** Based on our analysis, we found several long-haul flight options that offer comfortable journeys with good customer satisfaction and relatively low delays.
+
+**Key Findings:**
+
+1. **Route from SFX to BOX** (similarity: 0.363): 
+   - This route has 8 flights and good customer satisfaction.
+   - Delays are minimal, averaging -2.36 minutes (or 0 hours 2 minutes).
+
+2. **Route from BOX to IAX** (similarity: 0.349): 
+   - This is a popular route with 12 flights and good customer satisfaction.
+   - Food quality is average, with a score of 2.72 out of 5.
+
+3. **Database Query Results:**
+   - Long-haul flights (>1500mi) typically have average food scores of 2.72 and delays of -2.36 minutes (0 hours 2 minutes).
+   - Journey counts for long-haul flights are relatively high at 1641.",distance_analysis,3,True,0.84,None
+3,What's the food quality in Economy?,Gemini 2.0 Flash Lite,google/gemini-2.0-flash-lite-001,"The average food score across all listed flights is 5.00, indicating high customer satisfaction with the food quality. Here's a summary:
+
+*   **Average Food Score:** 5.00 - This is the average food score for all the flights in the provided data.
+*   **High Satisfaction:** A score of 5.00 suggests passengers are very satisfied with the food quality.",food_analysis,10,False,1.13,None
+3,What's the food quality in Economy?,GPT-4.1 Nano,openai/gpt-4.1-nano,"The food quality in Economy appears to be excellent, with all reported routes receiving a perfect average score of 5.00. 
+
+Key findings:
+- All listed routes have an average food score of 5.00, indicating consistently high food quality.
+- Multiple routes, such as DEX to ABX and CHX to CVX, have been rated at this top level, suggesting the airline maintains high standards universally across destinations.
+- The data reflects positive passenger satisfaction regarding in-flight meals in Economy class.",food_analysis,10,False,1.78,None
+3,What's the food quality in Economy?,Llama 3.1 8B,meta-llama/llama-3.1-8b-instruct,"**Summary:** The food quality in Economy on our airline is consistently high, with an average score of 5.00 across various routes.
+
+**Key Findings:**
+
+1. **Consistent food quality**: All 10 flights in the database have an average food score of 5.00, indicating high-quality food across different routes.
+2. **No notable delays**: There are no significant delays reported in the database, ensuring that passengers can enjoy their meals without disruptions.
+3. **Multiple routes with multiple flights**: Flights from DEX to ABX (2 flights), CHX to CVX (2 flights), and GRX to DEX (1 flight) indicate that these routes are popular and well-served.
+
+No specific information about Economy class is available in the database. The provided data pertains to overall flight data, not specific classes.",food_analysis,10,False,6.36,None
+4,Best routes for customer experience?,Gemini 2.0 Flash Lite,google/gemini-2.0-flash-lite-001,"Based on the provided flight data, the best routes for customer experience cannot be determined. The database results only provide flight counts, not any information on customer satisfaction, delays, or other factors relevant to customer experience. To assess customer experience, data on these aspects would be necessary.",route_analysis,10,True,1.45,None
+4,Best routes for customer experience?,GPT-4.1 Nano,openai/gpt-4.1-nano,"The best routes for customer experience are those with high flight frequency and likely reliable service. Key findings include:
+
+- **LAX to IAX (21 flights)** and **IAX to LAX (17 flights):** These routes have the highest flight counts, indicating frequent service and convenience.
+- **LAX to EWX (17 flights)** and **EWX to LAX (14 flights):** These routes also have substantial frequency, supporting good connectivity.
+- **SAX to IAX (15 flights):** Offers additional regional connection with regular service.
+- The high-frequency routes between LAX and IAX/EWX suggest they are prioritized for customer convenience.
+
+Focusing on these frequent routes can enhance overall customer experience due to their availability and reliability.",route_analysis,10,True,2.39,None
+4,Best routes for customer experience?,Llama 3.1 8B,meta-llama/llama-3.1-8b-instruct,"Based on the airline database query results, the best routes for customer experience are those with a higher frequency of flights and potentially shorter travel times.
+
+**Key Findings:**
+
+* **LAX to IAX: 21 flights, potential for frequent connections**
+	+ This route has the highest frequency of flights, indicating a strong connection between Los Angeles (LAX) and Mobile (IAX).
+* **IAX to LAX: 17 flights, balanced frequency**
+	+ The return route from IAX to LAX also has a significant number of flights, suggesting a well-established connection between the two cities.
+* **EWX to LAX: 14 flights, potential for short travel times**
+	+ The route from Eastern Wisconsin (EWX) to Los Angeles (LAX) has a moderate number of flights, which could indicate shorter travel times for customers.
+
+These routes are likely to provide the best customer experience due to their frequency and potential for shorter travel times.",route_analysis,10,True,1.45,None
+5,Quick connections between cities,Gemini 2.0 Flash Lite,google/gemini-2.0-flash-lite-001,"Based on the provided data, the airline has several routes with frequent flights. Here's a summary of the most active connections:
+
+*   **Flight 1 from LAX to IAX:** This route has the highest frequency with 21 flights.
+*   **Flight 2 from IAX to LAX:** This route has 17 flights.
+*   **Flight 3 from LAX to EWX:** This route has 17 flights.
+*   **Flight 4 from SAX to IAX:** This route has 15 flights.",route_analysis,10,True,1.29,None
+5,Quick connections between cities,GPT-4.1 Nano,openai/gpt-4.1-nano,"The data indicates frequent direct connections between specific city pairs, primarily involving Los Angeles (LAX) and IAX. 
+
+Key findings:
+- LAX and IAX have the highest flight counts between them (21 and 17 flights respectively), suggesting a strong route.  
+- Other notable routes include LAX to EWX (17 flights) and IAX to EWX (14 flights), indicating regional connectivity.  
+- The data also shows routes like SAX to IAX (15 flights) and EWX to LAX (14 flights), highlighting shared service areas.  
+
+These routes represent the primary corridors with the most frequent flights, facilitating quick connections between these cities.",route_analysis,10,True,2.6,None
+5,Quick connections between cities,Llama 3.1 8B,meta-llama/llama-3.1-8b-instruct,"**Summary:** There are multiple quick connection options between cities, with several flights having a relatively short duration.
+
+**Key Findings:**
+
+1. **LAX to IAX**: Flight 21 from LAX to IAX is the most frequent route with 21 flights.
+2. **IAX to LAX**: Flight 17 from IAX to LAX is the most frequent return route with 17 flights.
+3. **Quick connections**: The shortest connections are between IAX and EWX, with 14 flights in each direction (Flight 7 from IAX to EWX and Flight 6 from EWX to IAX).
+4. **Alternative routes**: Other relatively quick connections include LAX to EWX (Flight 3 from LAX to EWX) and IAX to ORX (Flight 8 from IAX to ORX).
+
+Note: The database results only provide information on flight counts, so the actual flight durations and frequencies are not available.",route_analysis,10,True,5.8,None

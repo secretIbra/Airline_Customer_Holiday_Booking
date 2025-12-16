@@ -1,16 +1,31 @@
 #!/usr/bin/env python3
 """
-Proper Model Comparison - Tests BOTH models by generating temporary embeddings
+Embedding Model Comparison - Tests BOTH models and generates PDF report
+Compares all-MiniLM-L6-v2 (384-dim) vs all-mpnet-base-v2 (768-dim)
 """
 
 import sys
 from pathlib import Path
+from datetime import datetime
 sys.path.insert(0, str(Path(__file__).parent))
 
 from src.kg_connector import Neo4jConnector
 from src.embedding_generator import EmbeddingGenerator
 from src.semantic_search import SemanticSearch
 import time
+
+# Try to import reportlab for PDF generation
+try:
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.units import inch
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table, TableStyle
+    from reportlab.lib import colors
+    from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_JUSTIFY
+    PDF_AVAILABLE = True
+except ImportError:
+    PDF_AVAILABLE = False
+    print("⚠ reportlab not installed. PDF generation will be skipped.")
 
 def test_model_quality(model_name, test_queries):
     """Test a model by generating temporary embeddings and searching"""
