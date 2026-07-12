@@ -3,11 +3,12 @@ venv/
 .venv/
 
 # Python artifacts
-_pycache_/
+__pycache__/
 *.pyc
 
 # Environment and config
 .env
+.claude/
 
 # Streamlit and cache
 .streamlit/
@@ -15,6 +16,10 @@ _pycache_/
 # Notebooks
 .ipynb_checkpoints/
 
-# OS files
+# OS / editor artifacts
 .DS_Store
 Thumbs.db
+nul
+
+# Local-only docs
+COMPLETE_PROJECT_EXPLANATION*.md

@@ -25,25 +25,22 @@ class OpenRouterLLM:
         """
         self.model_name = model_name
         self.api_key = api_key or os.environ.get('OPENROUTER_API_KEY')
-        
+
         if not self.api_key:
             raise ValueError(
-                "OpenRouter API key not found!\n"
-                "Set it with: $env:OPENROUTER_API_KEY = 'your-key'\n"
-                "Or pass it as: OpenRouterLLM(api_key='your-key')\n"
-                "Get key at: https://openrouter.ai/keys"
+                "OpenRouter API key not found. Set OPENROUTER_API_KEY in your "
+                "environment or .env file. Get a key at: https://openrouter.ai/keys"
             )
-        
+
         self.api_url = "https://openrouter.ai/api/v1/chat/completions"
         self.headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
-            "HTTP-Referer": "https://github.com/your-username/airline-rag",  # Optional
-            "X-Title": "Airline RAG System"  # Optional
+            "HTTP-Referer": "https://github.com/secretIbra/Airline_Customer_Holiday_Booking",
+            "X-Title": "Airline RAG System"
         }
-        
+
         print(f"✓ OpenRouter LLM initialized: {model_name}")
-        print(f"  API key: {self.api_key[:20]}...")
     
     def generate_response(
         self, 
