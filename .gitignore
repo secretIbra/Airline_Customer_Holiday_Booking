@@ -1,0 +1,25 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python artifacts
+__pycache__/
+*.pyc
+
+# Environment and config
+.env
+.claude/
+
+# Streamlit and cache
+.streamlit/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+nul
+
+# Local-only docs
+COMPLETE_PROJECT_EXPLANATION*.md
